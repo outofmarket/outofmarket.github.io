@@ -59,6 +59,31 @@
     } else revealDots();
   }
 
+  /* Exploded stack: collapsed at the bottom of its frame, it pulls apart as the figure rises through the screen. */
+  document.querySelectorAll('[data-explode]').forEach(function (fig) {
+    var slabs = Array.prototype.slice.call(fig.querySelectorAll('.slab')), n = slabs.length, GAP = 12, SPREAD = 34;
+    function place(p) { /* p 0 collapsed, 1 exploded. Layer index 0 is the top of the stack. */
+      slabs.forEach(function (g) {
+        var i = +g.getAttribute('data-i');
+        var y = i * GAP + SPREAD * ((n - 1) * (1 - p) + i * p);
+        g.setAttribute('transform', 'translate(0,' + y.toFixed(1) + ')');
+      });
+      if (p > 0.6) fig.classList.add('in');
+    }
+    if (reduce) { place(1); return; }
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var r = fig.getBoundingClientRect(), vh = window.innerHeight;
+        var start = vh * 0.85, end = vh * 0.25;
+        var p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+        place(p); ticking = false;
+      });
+    }
+    place(0); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
+  });
+
   /* Ticker pause */
   var b = document.getElementById('tickerPause'), k = b && b.closest('.ticker');
   if (b && k) b.addEventListener('click', function () { var p = k.classList.toggle('paused'); b.setAttribute('aria-pressed', p); b.textContent = p ? 'Play' : 'Pause'; });
@@ -94,14 +119,14 @@
     var cream = cs.getPropertyValue('--cream').trim(), sage = cs.getPropertyValue('--sage').trim(), rose = cs.getPropertyValue('--rose-light').trim(), track = cs.getPropertyValue('--track').trim();
     chartEl.closest('.chart-wrap').classList.add('live');
     var ch = echarts.init(chartEl, null, { renderer: 'svg' });
-    var cats = ['Journey complete before first seller contact', 'Bought the vendor they preferred before contact', 'Winner was on the day-one shortlist'];
+    var cats = ['Journey done before first contact', 'Bought their pre-contact favorite', 'Winner on the day-one shortlist'];
     ch.setOption({
       backgroundColor: 'transparent', animationDuration: reduce ? 0 : 900, animationEasing: 'cubicOut',
       grid: { left: 8, right: 56, top: 44, bottom: 8, containLabel: true },
       legend: { top: 0, left: 0, textStyle: { color: cream, fontFamily: 'Inter', fontSize: 13 }, itemWidth: 12, itemHeight: 12, icon: 'circle' },
       tooltip: { trigger: 'axis', axisPointer: { type: 'none' }, backgroundColor: '#223F32', borderColor: track, textStyle: { color: cream, fontFamily: 'Inter' }, valueFormatter: function (v) { return v + '%'; } },
       xAxis: { type: 'value', min: 50, max: 100, axisLabel: { color: sage, formatter: '{value}%', fontFamily: 'Inter' }, splitLine: { lineStyle: { color: track } }, axisLine: { show: false }, axisTick: { show: false } },
-      yAxis: { type: 'category', data: cats, inverse: true, axisLabel: { color: cream, fontFamily: 'Inter', fontSize: 13, width: 220, overflow: 'break' }, axisLine: { show: false }, axisTick: { show: false } },
+      yAxis: { type: 'category', data: cats, inverse: true, axisLabel: { color: cream, fontFamily: 'Inter', fontSize: 13, width: 170, overflow: 'break' }, axisLine: { show: false }, axisTick: { show: false } },
       series: [
         { name: '2024', type: 'bar', data: [69, 83, 85], barWidth: 10, itemStyle: { color: sage, borderRadius: 5 }, barGap: '40%' },
         { name: '2025', type: 'bar', data: [61, 77, 95], barWidth: 10, itemStyle: { color: rose, borderRadius: 5 }, label: { show: true, position: 'right', color: cream, fontFamily: 'Jost', fontWeight: 500, formatter: '{c}%' } }
