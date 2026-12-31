@@ -158,3 +158,44 @@ h1,h2,h3{margin:0;font-family:Jost,sans-serif;font-weight:500;line-height:1.12;l
 .next .grid .card:first-child p{font-size:14.5px}
 @media(max-width:900px){.next .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.next .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- next level: transitions, reveals, microinteractions, lightbox, chart ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+.lead a .img,.lead a img{view-transition-name:none}
+.card.vt-1 .img{view-transition-name:story-1}.card.vt-2 .img{view-transition-name:story-2}.card.vt-3 .img{view-transition-name:story-3}.lead.vt-0 img{view-transition-name:story-0}
+.hero.vt-0{view-transition-name:story-0}.hero.vt-1{view-transition-name:story-1}.hero.vt-2{view-transition-name:story-2}.hero.vt-3{view-transition-name:story-3}
+::view-transition-group(*){animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-reveal-child]{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal-child].in{opacity:1;transform:none}
+.sec{position:relative;border-top:0}
+.sec::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sec.in::before,html:not(.js) .sec::before{transform:scaleX(1)}
+.nav a{position:relative;padding-bottom:2px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{border-bottom:0}
+button,.topics li a,.sec a,.lead a,.card a{transition:transform .15s ease,color .15s ease,border-color .15s ease,background-color .15s ease}
+button:active,.topics li a:active{transform:scale(.97)}
+.ticker .pause[aria-pressed="true"]{background:var(--cream);color:var(--forest);border-color:var(--cream)}
+.dots{position:relative;cursor:crosshair}
+.dots i{transition:transform .25s ease,opacity .25s ease,background .25s ease}
+.dots i:hover{transform:scale(1.35)}
+.dot-tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:var(--cream);color:var(--forest);font:500 13px/1 Inter,sans-serif;padding:8px 10px;border-radius:4px;opacity:0;transition:opacity .15s ease;white-space:nowrap}
+.dot-tip.show{opacity:1}
+.fig-btn{all:unset;display:block;cursor:zoom-in;border-radius:3px}
+.fig-btn:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(22,28,25,.92);display:grid;grid-template-rows:1fr auto;place-items:center;padding:var(--s6);padding-top:max(var(--s6),env(safe-area-inset-top,0px))}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1200px,100%);max-height:78dvh;width:auto;border-radius:4px;cursor:zoom-out}
+.lb-cap{color:var(--cream);font-size:14px;max-width:70ch;text-align:center;margin:var(--s4) 0 0}
+.lb-close{position:fixed;top:max(var(--s4),env(safe-area-inset-top,0px));right:max(var(--s4),env(safe-area-inset-right,0px));font:500 14px/1 Inter,sans-serif;color:var(--cream);background:transparent;border:1px solid var(--track);border-radius:4px;padding:var(--s2) var(--s3);cursor:pointer}
+.lb-close:focus-visible{outline:2px solid var(--rose-light);outline-offset:2px}
+.chart-wrap{background:var(--forest);border-radius:3px;padding:var(--s6);margin:2.5em 0}
+.chart-wrap .chart{height:300px;display:none}
+.chart-wrap.live .chart{display:block}
+.chart-wrap.live .fallback{display:none}
+.chart-wrap figcaption,.chart-wrap .cap{font-size:13px;color:var(--sage);margin-top:var(--s3)}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.js [data-reveal],.js [data-reveal-child]{opacity:1;transform:none;transition:none}.sec::before{transform:scaleX(1);transition:none}.dots i{transition:none}}
