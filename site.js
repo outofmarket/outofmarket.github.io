@@ -92,6 +92,7 @@
   if (chartEl && window.echarts) {
     var cs = getComputedStyle(root);
     var cream = cs.getPropertyValue('--cream').trim(), sage = cs.getPropertyValue('--sage').trim(), rose = cs.getPropertyValue('--rose-light').trim(), track = cs.getPropertyValue('--track').trim();
+    chartEl.closest('.chart-wrap').classList.add('live');
     var ch = echarts.init(chartEl, null, { renderer: 'svg' });
     var cats = ['Journey complete before first seller contact', 'Bought the vendor they preferred before contact', 'Winner was on the day-one shortlist'];
     ch.setOption({
@@ -106,7 +107,7 @@
         { name: '2025', type: 'bar', data: [61, 77, 95], barWidth: 10, itemStyle: { color: rose, borderRadius: 5 }, label: { show: true, position: 'right', color: cream, fontFamily: 'Jost', fontWeight: 500, formatter: '{c}%' } }
       ]
     });
-    chartEl.closest('.chart-wrap').classList.add('live');
+    requestAnimationFrame(function () { ch.resize(); });
     window.addEventListener('resize', function () { ch.resize(); });
   }
 })();
