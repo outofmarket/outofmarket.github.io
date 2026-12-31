@@ -107,7 +107,9 @@
         { name: '2025', type: 'bar', data: [61, 77, 95], barWidth: 10, itemStyle: { color: rose, borderRadius: 5 }, label: { show: true, position: 'right', color: cream, fontFamily: 'Jost', fontWeight: 500, formatter: '{c}%' } }
       ]
     });
-    requestAnimationFrame(function () { ch.resize(); });
-    window.addEventListener('resize', function () { ch.resize(); });
+    var fit = function () { var w = chartEl.clientWidth; if (w > 0) ch.resize({ width: w, height: 300 }); };
+    requestAnimationFrame(fit); setTimeout(fit, 250); setTimeout(fit, 1200);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(chartEl);
+    window.addEventListener('resize', fit);
   }
 })();
